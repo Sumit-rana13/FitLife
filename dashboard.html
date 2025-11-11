@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="js/api.js"></script> 
+  <script defer src="js/main.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body>
+<header data-include="layout/header.html"></header>
+
+<main class="container mt-20">
+  <h1>Dashboard</h1>
+  <h2 class="muted">Your Payment</h2>
+
+  <!-- Payment-style two-column layout -->
+  <section class="grid-2 card p-20">
+    <div>
+      <h3>Customer Info</h3>
+      <div class="form-grid" id="customerInfo"></div>
+
+      <h3 class="mt-20">Shipping Address</h3>
+      <div class="form-grid">
+        <input placeholder="Full Name">
+        <input placeholder="Street Address">
+        <input placeholder="Address Line 2">
+        <div class="row-2"><input placeholder="City"><input placeholder="State/Province"></div>
+        <div class="row-2"><input placeholder="Postal Code"><input placeholder="Country"></div>
+      </div>
+    </div>
+
+    <aside>
+      <h3>Items in Order</h3>
+      <div class="cart-item">
+        <img src="assets/images/service-pt.jpg" alt="">
+        <div><strong>Personal Training Session</strong><small>Qty 1 • AUD.59.99</small></div>
+      </div>
+      <button class="btn yellow full mt-10">Place Order</button>
+    </aside>
+  </section>
+
+  <section class="card p-20 mt-30" id="feedback">
+    <div class="row space-between">
+      <h3>Your Order History</h3>
+      <button id="addFeedback" class="btn small">+ Add New</button>
+    </div>
+    <p class="muted">These are your orders from the last 12 months.</p>
+
+    <div class="table">
+      <div class="t-head"><div>Order Name</div><div>Date</div><div>Price</div></div>
+      <div class="t-body" id="ordersTable"></div>
+    </div>
+
+    <!-- Feedback -->
+    <form class="mt-20 grid-2" id="feedbackForm">
+      <label>Rating (1–5)<input type="number" id="fbRating" min="1" max="5" required></label>
+      <label>Category
+        <select id="fbCategory"><option>service</option><option>trainer</option><option>website</option></select>
+      </label>
+      <label class="full">Comment<textarea id="fbComment" rows="3" required></textarea></label>
+      <div class="full right"><button class="btn solid" type="submit">Submit Feedback</button></div>
+      <p id="fb_msg" class="msg full"></p>
+    </form>
+  </section>
+</main>
+
+ <footer data-include="layout/footer.html"></footer>
+
+<!-- <script>
+  // fill customer info and orders from localStorage
+  const user = JSON.parse(localStorage.getItem('fitlife_user')||'null');
+  const info = document.getElementById('customerInfo');
+  if (user) info.innerHTML = `<input value="${user.full_name||''}" disabled><input value="${user.email}" disabled>`;
+
+  const ORDERS = JSON.parse(localStorage.getItem('fitlife_orders')||'[]');
+  document.getElementById('ordersTable').innerHTML =
+    (ORDERS.length?ORDERS:[
+      {name:'Personal Training Session', date:'2025-10-11', price:1559.99, img:'assets/images/service-pt.jpg'},
+      {name:'Full Day Meal Plan', date:'2025-09-21', price:1259.99, img:'assets/images/service-meal.jpg'},
+      {name:'Online Training Session', date:'2025-08-02', price:1352.99, img:'assets/images/service-guides.jpg'}
+    ]).map(o => `<div class="row img-row">
+      <img src="${o.img}" alt=""><span>${o.name}</span><span>${new Date(o.date).toLocaleDateString()}</span><span>RS.${Number(o.price).toFixed(2)}</span>
+    </div>`).join('');
+
+  document.getElementById('feedbackForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const fb = JSON.parse(localStorage.getItem('fitlife_feedback')||'[]');
+    fb.push({rating:+fbRating.value, category:fbCategory.value, comment:fbComment.value, at:new Date().toISOString()});
+    localStorage.setItem('fitlife_feedback', JSON.stringify(fb));
+    fb_msg.textContent = 'Thanks for your feedback!';
+    fb_msg.classList.add('success');
+    e.target.reset();
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{ localStorage.removeItem('fitlife_session'); location.href='index.html'; });
+</script> -->
+</body>
+</html>

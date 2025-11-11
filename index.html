@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="js/main.js"></script>
+
+
+</head>
+
+<body>
+  <header data-include="layout/header.html"></header>
+
+
+
+  <section class="hero hero-home has-carousel">
+    <div class="hero-bg-carousel" aria-label="FitLife highlights">
+      <div class="slides" id="heroSlides">
+        <figure class="slide"><img src="assets/images/hero-home.jpg" alt="Strength training"></figure>
+        <figure class="slide"><img src="assets/images/service-guides.jpg" alt="Group classes"></figure>
+        <figure class="slide"><img src="assets/images/service-pt.jpg" alt="Personal training"></figure>
+        <figure class="slide"><img src="assets/images/service-meal.jpg" alt="Nutrition & meal plans"></figure>
+      </div>
+
+
+      <div class="dots" id="heroDots" aria-hidden="true"></div>
+    </div>
+
+
+
+    <div class="container">
+      <h1>We help customers feel the best.</h1>
+      <p class="lead">Unlock the potential of your body.</p>
+
+
+      <form class="searchbar" id="homeSearch">
+        <input id="homeQuery" type="search" placeholder="Search services, trainers, classes…" aria-label="Search">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+      </form>
+
+
+      <div class="quick-nav">
+        <a href="services.html#personal-training" class="chip">Personal Training</a>
+        <a href="services.html#group-classes" class="chip">Group Classes</a>
+        <a href="services.html#nutrition" class="chip">Nutrition</a>
+        <a href="booking.html" class="chip">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service overview cards -->
+  <section class="container mt-40 grid-3">
+    <article class="card service service-hover">
+      <figure class="thumb"><img src="assets/images/service-pt.jpg" alt="Personal Training"></figure>
+      <div class="card-body">
+        <h3>Personal Training</h3>
+        <p class="muted">1-on-1 sessions tailored to you.</p>
+        <div class="row space-between">
+          <span class="price">AUD.59.99</span>
+          <a class="btn small" href="booking.html?service=Personal%20Training">Book</a>
+        </div>
+      </div>
+    </article>
+    <article class="card service service-hover">
+      <figure class="thumb"><img src="assets/images/service-class.jpg" alt="Group Classes"></figure>
+      <div class="card-body">
+        <h3>Group Classes</h3>
+        <p class="muted">HIIT, Yoga, and more.</p>
+        <div class="row space-between">
+          <span class="price">AUD.60.98</span>
+          <a class="btn small" href="booking.html?service=Group%20Class">Book</a>
+        </div>
+      </div>
+    </article>
+    <article class="card service service-hover">
+      <figure class="thumb"><img src="assets/images/service-meal.jpg" alt="Meal Plans"></figure>
+      <div class="card-body">
+        <h3>Meal Plans</h3>
+        <p class="muted">Nutrition coaching & plans.</p>
+        <div class="row space-between">
+          <span class="price">AUD.39.99</span>
+          <a class="btn small" href="services.html#nutrition">Explore</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="container mt-40">
+    <h2>Member Testimonials</h2>
+    <div class="grid-3">
+      <blockquote class="card quote">
+        <p>“Lost 8kg in 10 weeks. Trainers are amazing!”</p>
+        <cite>— Samira K.</cite>
+      </blockquote>
+      <blockquote class="card quote">
+        <p>“Love the classes—great vibe and results.”</p>
+        <cite>— Daniel P.</cite>
+      </blockquote>
+      <blockquote class="card quote">
+        <p>“Nutrition coach changed my eating habits.”</p>
+        <cite>— Olivia R.</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <footer data-include="layout/footer.html"></footer>
+
+</body>
+
+</html>

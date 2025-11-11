@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Register</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/register.js"></script>
+</head>
+
+<body class="auth">
+  <a class="back-home" href="index.html">← Back home</a>
+
+  <main class="register-wrap">
+    <figure class="register-media">
+      <img src="assets/images/service-pt.jpg" alt="Member resting with water bottle" />
+    </figure>
+
+    <section class="register-form card">
+      <h1>Create Your Customer Account</h1>
+
+      <form id="form-register" novalidate autocomplete="off">
+        <label>Full Name
+          <input type="text" name="full_name" placeholder="Enter your Full Name here" required autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="Enter your Email here" required autocomplete="email">
+        </label>
+        <label>Password
+          <input type="password" name="password" id="reg_password" placeholder="Enter your Password here" minlength="8"
+            required autocomplete="new-password">
+          <small id="pwd_strength" class="muted">Password strength: —</small>
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" placeholder="Enter your Phone" required inputmode="tel" autocomplete="tel"
+            pattern="^\+?[0-9\s\-()]{10,15}$" title="Enter a valid phone number (10–15 digits)">
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="terms" required>
+          I agree to the <a href="#">terms & conditions</a>
+        </label>
+
+        <button class="btn green w-full" type="submit">Continue</button>
+        <p id="reg_msg" class="msg"></p>
+      </form>
+
+
+      <div class="oauth-row">
+        <button class="btn pill ghost" type="button" disabled>🔒 Sign up with Google</button>
+        <button class="btn pill ghost" type="button" disabled>🔒 Sign up with Facebook</button>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

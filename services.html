@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Services</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+  <header data-include="layout/header.html"></header>
+
+  <section class="hero hero-home has-carousel">
+    <div class="hero-bg-carousel" aria-label="FitLife highlights">
+      <div class="slides" id="heroSlides">
+        <figure class="slide"><img src="assets/images/hero-home.jpg" alt="Strength training"></figure>
+        <figure class="slide"><img src="assets/images/service-guides.jpg" alt="Group classes"></figure>
+        <figure class="slide"><img src="assets/images/service-pt.jpg" alt="Personal training"></figure>
+        <figure class="slide"><img src="assets/images/service-meal.jpg" alt="Nutrition & meal plans"></figure>
+      </div>
+
+
+      <div class="dots" id="heroDots" aria-hidden="true"></div>
+    </div>
+
+
+    <div class="container">
+      <h1>Search for Available Trainers</h1>
+      <form class="searchbar" id="serviceSearchForm">
+        <input id="serviceSearch" type="search" placeholder="Search for your favourite trainer/service">
+        <button class="icon-btn" type="submit" aria-label="Search">🔍</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container mt-30">
+    <div class="grid-3" id="serviceCards"></div>
+
+    <section class="mt-40 grid-2">
+      <div>
+        <h2>CREATE YOUR OWN CUSTOMISED PLAN WITH US!</h2>
+        <p>Pick your style, set your pace—we’ll build a plan that fits you perfectly. Start today and see real progress,
+          your way.</p>
+        <a class="btn solid mt-10" href="booking.html">Lets Go!</a>
+      </div>
+      <figure class="card media">
+        <img src="assets/images/coach-whiteboard.jpg" alt="Coaching session">
+      </figure>
+    </section>
+  </main>
+
+  <footer data-include="layout/footer.html"></footer>
+
+
+  <script>
+    const SERVICES = [
+      { id: 1, name: 'Personal Training', category: 'personal-training', price: 59.99, img: 'assets/images/service-pt.jpg', anchor: 'personal-training' },
+      { id: 2, name: 'Group Classes', category: 'group-classes', price: 69.99, img: 'assets/images/service-class.jpg', anchor: 'group-classes' },
+      { id: 3, name: 'Meal Plan Consult', category: 'nutrition', price: 39.99, img: 'assets/images/service-meal.jpg', anchor: 'nutrition' },
+      { id: 4, name: 'Exercise Guides', category: 'guides', price: 0, img: 'assets/images/service-guides.jpg', anchor: 'guides' },
+      { id: 5, name: 'Swimming', category: 'facilities', price: 49.99, img: 'assets/images/service-swim.jpg', anchor: 'facilities' }
+    ];
+
+    const cards = document.getElementById('serviceCards');
+    function render(list) {
+      cards.innerHTML = list.map(s => `
+      <article id="${s.anchor}" class="card service service-hover">
+        <figure class="thumb"><img src="${s.img}" alt="${s.name}"></figure>
+        <div class="card-body">
+          <h3>${s.name}</h3>
+          <p class="muted">Category: ${s.category.replace('-', ' ')}</p>
+          <div class="row space-between">
+            <span class="price">${s.price ? 'AUD.' + s.price.toFixed(2) : 'Free'}</span>
+            <a class="btn small" href="booking.html?service=${encodeURIComponent(s.name)}">Book</a>
+          </div>
+        </div>
+      </article>`).join('');
+    }
+
+    // ---- Init search safely after the DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('serviceSearchForm');
+      const input = document.getElementById('serviceSearch');
+
+      const filter = () => {
+        const q = (input.value || '').toLowerCase().trim();
+        const hyphenQ = q.replace(/\s+/g, '-'); // "personal training" -> "personal-training"
+        render(SERVICES.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          s.category.includes(hyphenQ)
+        ));
+      };
+
+      // Seed from ?q=… if present
+      const qp = new URLSearchParams(location.search).get('q');
+      if (qp) input.value = qp;
+
+      // Hooks
+      form.addEventListener('submit', (e) => { e.preventDefault(); filter(); });
+      input.addEventListener('input', filter);
+
+      // First paint
+      filter(); // show filtered (or all) immediately
+    });
+  </script>
+
+</body>
+
+</html>

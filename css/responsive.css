@@ -1,0 +1,17 @@
+/* Tablet */
+@media (max-width: 1024px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* Phone */
+@media (max-width: 768px){
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav-links{width:100%;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+  .grid-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .register-wrap,.login-wrap{grid-template-columns:1fr}
+  .searchbar input{width:100%}
+  .row.img-row{grid-template-columns:56px 1fr}
+  .t-head,.t-body .row{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+}

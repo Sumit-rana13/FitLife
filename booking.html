@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Booking</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/booking.js"></script>
+</head>
+
+<body>
+
+  <header data-include="layout/header.html"></header>
+  <main class="container mt-30">
+    <h1>Book a Session</h1>
+
+    <form id="bookingForm" class="grid-2 card p-20">
+      <label>Choose Service
+        <select id="serviceSelect" required></select>
+      </label>
+      <label>Choose Trainer
+        <select id="trainerSelect" required>
+          <option>Ava</option>
+          <option>Ethan</option>
+          <option>Maya</option>
+          <option>Noah</option>
+        </select>
+      </label>
+      <label>Booking Date
+        <input type="date" id="bookingDate" required>
+      </label>
+      <label>Time Slot
+        <select id="timeSelect" required></select>
+      </label>
+      <label class="full">Notes
+        <textarea id="notes" rows="3" placeholder="Any preference or special note?"></textarea>
+      </label>
+      <div class="full right">
+        <button class="btn solid" type="submit">Confirm Booking</button>
+      </div>
+      <p id="booking_msg" class="msg full"></p>
+    </form>
+
+    <section class="mt-40">
+      <h2>Your upcoming bookings</h2>
+      <div id="bookingList" class="table like-card"></div>
+    </section>
+  </main>
+
+  <footer data-include="layout/footer.html"></footer>
+
+</body>
+
+</html>

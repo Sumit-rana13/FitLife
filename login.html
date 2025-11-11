@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>FitLife Gym — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/login.js"></script>
+</head>
+
+<body class="auth">
+  <a class="back-home" href="index.html">← Back home</a>
+
+  <main class="login-wrap">
+    <section class="login card">
+      <h1>Welcome back</h1>
+
+      <form id="form-login" novalidate>
+        <label>Email
+          <input type="email" name="email" placeholder="Enter your Email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Enter your Password" required>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" name="remember"> Remember me
+        </label>
+        <button class="btn solid w-full" type="submit">Login</button>
+        <p class="muted center">New here? <a href="register.html">Create account</a></p>
+        <p id="login_msg" class="msg"></p>
+      </form>
+
+      <details class="mt-20">
+        <summary>Password recovery</summary>
+        <div class="mt-10">
+          <label>Email for reset
+            <input type="email" id="forgotEmail" placeholder="Enter registered email" autocomplete="email">
+          </label>
+
+          <button id="sendReset" class="btn small w-full mt-10" type="button">Send reset token</button>
+
+          <div class="mt-20">
+            <label>Reset token
+              <input id="resetToken" placeholder="Enter token" inputmode="text" autocomplete="one-time-code">
+            </label>
+            <label>New password
+              <input id="resetNew" type="password" placeholder="New password (min 8, Aa1@)" autocomplete="new-password">
+            </label>
+            <button id="confirmReset" class="btn small w-full mt-10" type="button">Reset</button>
+          </div>
+
+          <small class="muted">
+            Token is visible over screen <br>
+            Password policy: min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special.
+          </small>
+
+          
+          <p id="reset_msg" class="msg" aria-live="polite"></p>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+
+</html>
